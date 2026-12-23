@@ -1413,17 +1413,17 @@ static std::vector<EngineSpec> makeEngines() {
         s.grip = 0.65;                             // front-wheel drive
     });
 
-    add("Classic Thumper", "500 cc four-stroke single, heavy flywheel, lazy thud", [](EngineSpec& s) {
-        // One power stroke every two turns: at idle each thud stands alone.
-        s.cyl = layout({0}, {0}, {0.75});
-        s.litres = 0.5; s.boreStroke = 0.93; s.compression = 8.5; s.idle = 1050; s.redline = 5600; s.inertia = 0.055;
-        s.evo = 118; s.evc = 384; s.ivo = 338; s.ivc = 598; s.burnVar = 0.07;
-        s.headerDia = 0.040;
-        s.exhaust = {{0.45, 0.042, 10000, 0.98}, {0.50, 0.085, 5000, 0.95}, {0.10, 0.038, 10000, 0.99}};
-        s.steep = 1.1; s.exNoise = 1.1; s.crackle = 0.25; s.runnerLen = 0.18; s.plenum = 0.6; s.ductLen = 0.3;
-        s.inLevel = 0.35; s.mechLevel = 0.22;
-        s.mass = 265; s.vmax = 145; s.gears = 5; s.spread = 3.0; s.shiftTime = 0.20;
-        s.block = {{750, 1600, 3200}};
+    add("Classic Thumper", "350 cc iron single from India, slow deep dug-dug-dug", [](EngineSpec& s) {
+        // One power stroke every two turns and a slow idle: about five separate thumps a second.
+        s.cyl = layout({0}, {0}, {0.35});
+        s.litres = 0.346; s.boreStroke = 0.78; s.compression = 7.0; s.idle = 650; s.redline = 5000; s.inertia = 0.10;
+        s.breath = 0.8; s.evo = 112; s.evc = 376; s.ivo = 344; s.ivc = 590; s.burnVar = 0.09; s.burnDur = 60;
+        s.headerDia = 0.036;
+        s.exhaust = {{0.25, 0.045, 1500, 0.97}, {0.08, 0.038, 2250, 0.99}};    // short, so the thump has body and not just sub-bass
+        s.steep = 0.8; s.exNoise = 0.4; s.crackle = 0.1; s.runnerLen = 0.18; s.plenum = 0.6; s.ductLen = 0.3;
+        s.inLevel = 0.15; s.mechLevel = 0.06;
+        s.mass = 265; s.vmax = 145; s.gears = 4; s.spread = 2.8; s.shiftTime = 0.25;
+        s.block = {{600, 1300, 2600}};
         s.grip = 0.80; s.squeal = 0.7;
     });
 
