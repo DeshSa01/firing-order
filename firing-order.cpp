@@ -1416,7 +1416,7 @@ static std::vector<EngineSpec> makeEngines() {
     add("Classic Thumper", "500 cc four-stroke single, heavy flywheel, lazy thud", [](EngineSpec& s) {
         // One power stroke every two turns: at idle each thud stands alone.
         s.cyl = layout({0}, {0}, {0.75});
-        s.litres = 0.5; s.boreStroke = 0.93; s.compression = 8.5; s.idle = 1050; s.redline = 5600; s.inertia = 0.10;
+        s.litres = 0.5; s.boreStroke = 0.93; s.compression = 8.5; s.idle = 1050; s.redline = 5600; s.inertia = 0.055;
         s.evo = 118; s.evc = 384; s.ivo = 338; s.ivc = 598; s.burnVar = 0.07;
         s.headerDia = 0.040;
         s.exhaust = {{0.45, 0.042, 10000, 0.98}, {0.50, 0.085, 5000, 0.95}, {0.10, 0.038, 10000, 0.99}};
