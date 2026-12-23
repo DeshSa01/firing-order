@@ -1318,20 +1318,6 @@ static std::vector<EngineSpec> makeEngines() {
         s.grip = 1.00; s.squeal = 0.7; s.pedalTime = 0.13;
     });
 
-    add("Street Triple", "765 cc inline three, growl low down, howl up top", [](EngineSpec& s) {
-        // Fires every 240 degrees: 1.5 pulses per turn, between a twin's thump and a four's scream.
-        s.cyl = layout(even(3), {0}, {0.470, 0.455, 0.475});
-        s.litres = 0.765; s.boreStroke = 1.46; s.compression = 13.2; s.rodRatio = 1.9; s.idle = 1250; s.redline = 12600; s.inertia = 0.021;
-        s.breath = 1.25; s.evo = 120; s.evc = 382; s.ivo = 338; s.ivc = 602; s.friction = 1.3; s.burnVar = 0.04;
-        s.headerDia = 0.038;
-        s.exhaust = {{0.60, 0.050, 12000, 0.98}, {0.32, 0.090, 5500, 0.95}, {0.08, 0.048, 12000, 0.99}};
-        s.steep = 1.2; s.crackle = 0.5; s.runnerLen = 0.17; s.plenum = 1.8; s.ductLen = 0.3;
-        s.inLevel = 0.60; s.mechLevel = 0.20; s.gearWhine = 0.15;
-        s.mass = 265; s.vmax = 250; s.gears = 6; s.spread = 2.7; s.shiftTime = 0.06;
-        s.block = {{1150, 2400, 4400}};
-        s.grip = 1.00; s.squeal = 0.7; s.pedalTime = 0.13;
-    });
-
     add("Two-stroke Dirt Bike", "200 cc single with an expansion chamber", [](EngineSpec& s) {
         s.kind = Kind::TwoStroke;
         s.cyl = layout({0}, {0}, {0.18});
@@ -1397,6 +1383,20 @@ static std::vector<EngineSpec> makeEngines() {
         s.crackle = 0.4;
         s.runnerLen = 0.12; s.plenum = 0.6; s.ductLen = 0.25; s.inLevel = 0; s.mechLevel = 0;
         s.mass = 80; s.vmax = 40; s.gears = 3; s.spread = 3.4; s.shiftTime = 0.15; s.grip = 0.70; s.squeal = 0; s.pedalTime = 0.10;
+    });
+
+    add("Street Triple", "765 cc inline three, growl low down, howl up top", [](EngineSpec& s) {
+        // Fires every 240 degrees: 1.5 pulses per turn, between a twin's thump and a four's scream.
+        s.cyl = layout(even(3), {0}, {0.470, 0.455, 0.475});
+        s.litres = 0.765; s.boreStroke = 1.46; s.compression = 13.2; s.rodRatio = 1.9; s.idle = 1250; s.redline = 12600; s.inertia = 0.021;
+        s.breath = 1.25; s.evo = 120; s.evc = 382; s.ivo = 338; s.ivc = 602; s.friction = 1.3; s.burnVar = 0.04;
+        s.headerDia = 0.038;
+        s.exhaust = {{0.60, 0.050, 12000, 0.98}, {0.32, 0.090, 5500, 0.95}, {0.08, 0.048, 12000, 0.99}};
+        s.steep = 1.2; s.crackle = 0.5; s.runnerLen = 0.17; s.plenum = 1.8; s.ductLen = 0.3;
+        s.inLevel = 0.60; s.mechLevel = 0.20; s.gearWhine = 0.15;
+        s.mass = 265; s.vmax = 250; s.gears = 6; s.spread = 2.7; s.shiftTime = 0.06;
+        s.block = {{1150, 2400, 4400}};
+        s.grip = 1.00; s.squeal = 0.7; s.pedalTime = 0.13;
     });
 
     return list;
