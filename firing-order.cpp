@@ -1385,6 +1385,20 @@ static std::vector<EngineSpec> makeEngines() {
         s.mass = 80; s.vmax = 40; s.gears = 3; s.spread = 3.4; s.shiftTime = 0.15; s.grip = 0.70; s.squeal = 0; s.pedalTime = 0.10;
     });
 
+    add("1.9 TDI", "1.9 L pump-injector diesel, clatter and early boost", [](EngineSpec& s) {
+        s.diesel = true;
+        s.cyl = layout(even(4), {0}, {0.24, 0.20, 0.21, 0.25});    // fires 1-3-4-2 into a short log manifold
+        s.litres = 1.9; s.boreStroke = 0.83; s.compression = 19; s.idle = 900; s.redline = 4700; s.inertia = 0.15;
+        s.breath = 0.85; s.evo = 128; s.evc = 372; s.ivo = 348; s.ivc = 578; s.burnVar = 0.05;
+        s.headerDia = 0.036;
+        s.exhaust = {{0.15, 0.045, 2800, 0.84}, {1.9, 0.055, 5500, 0.97}, {0.50, 0.160, 2400, 0.93}, {0.60, 0.054, 6000, 0.97}};
+        s.steep = 0.8; s.blown = Blown::Turbo; s.boostBar = 1.2; s.spool = 0.75; s.whistle = 1.4;
+        s.inLevel = 0.32; s.mechLevel = 0.50;
+        s.mass = 1350; s.vmax = 255; s.gears = 6; s.spread = 5.6; s.shiftTime = 0.25;    // long gears: tops out near 200 km/h
+        s.block = {{800, 1750, 3300}};
+        s.grip = 0.65;                             // front-wheel drive
+    });
+
     add("Street Triple", "765 cc inline three, growl low down, howl up top", [](EngineSpec& s) {
         // Fires every 240 degrees: 1.5 pulses per turn, between a twin's thump and a four's scream.
         s.cyl = layout(even(3), {0}, {0.470, 0.455, 0.475});
@@ -2039,13 +2053,13 @@ static int runInteractive() {
         std::string o = "\x1b[H"; char line[320];
         auto put = [&](const std::string& x) { o += x + "\x1b[K\r\n"; };
         put("\x1b[1m  FIRING ORDER\x1b[0m\x1b[38;5;245m   simulated live, no samples\x1b[0m");
-        const int rows = (static_cast<int>(specs.size()) + 1) / 2;
+        const int rows = (static_cast<int>(specs.size()) + 2) / 3;
         for (int r = 0; r < rows; ++r) {
-            std::string x = "  ";
-            for (int c = 0; c < 2; ++c) {
+            std::string x = " ";
+            for (int c = 0; c < 3; ++c) {
                 const int i = r + c * rows; if (i >= static_cast<int>(specs.size())) continue;
-                std::snprintf(line, sizeof line, i == current ? "\x1b[48;5;25;97m %2d  %-28s\x1b[0m   " : "\x1b[38;5;250m %2d  %-28s\x1b[0m   ", i + 1, specs[i].name.c_str());
-                x += line;
+                std::snprintf(line, sizeof line, i == current ? "\x1b[48;5;25;97m %2d %-20.20s \x1b[0m" : "\x1b[38;5;250m %2d %-20.20s \x1b[0m", i + 1, specs[i].name.c_str());
+                x += " "; x += line;
             }
             put(x);
         }
