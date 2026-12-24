@@ -1385,20 +1385,6 @@ static std::vector<EngineSpec> makeEngines() {
         s.mass = 80; s.vmax = 40; s.gears = 3; s.spread = 3.4; s.shiftTime = 0.15; s.grip = 0.70; s.squeal = 0; s.pedalTime = 0.10;
     });
 
-    add("Street Triple", "765 cc inline three, growl low down, howl up top", [](EngineSpec& s) {
-        // Fires every 240 degrees: 1.5 pulses per turn, between a twin's thump and a four's scream.
-        s.cyl = layout(even(3), {0}, {0.470, 0.455, 0.475});
-        s.litres = 0.765; s.boreStroke = 1.46; s.compression = 13.2; s.rodRatio = 1.9; s.idle = 1250; s.redline = 12600; s.inertia = 0.021;
-        s.breath = 1.25; s.evo = 120; s.evc = 382; s.ivo = 338; s.ivc = 602; s.friction = 1.3; s.burnVar = 0.04;
-        s.headerDia = 0.038;
-        s.exhaust = {{0.60, 0.050, 12000, 0.98}, {0.32, 0.090, 5500, 0.95}, {0.08, 0.048, 12000, 0.99}};
-        s.steep = 1.2; s.crackle = 0.5; s.runnerLen = 0.17; s.plenum = 1.8; s.ductLen = 0.3;
-        s.inLevel = 0.60; s.mechLevel = 0.20; s.gearWhine = 0.15;
-        s.mass = 265; s.vmax = 250; s.gears = 6; s.spread = 2.7; s.shiftTime = 0.06;
-        s.block = {{1150, 2400, 4400}};
-        s.grip = 1.00; s.squeal = 0.7; s.pedalTime = 0.13;
-    });
-
     add("1.9 TDI", "1.9 L pump-injector diesel, clatter and early boost", [](EngineSpec& s) {
         s.diesel = true;
         s.cyl = layout(even(4), {0}, {0.24, 0.20, 0.21, 0.25});    // fires 1-3-4-2 into a short log manifold
@@ -1411,6 +1397,20 @@ static std::vector<EngineSpec> makeEngines() {
         s.mass = 1350; s.vmax = 255; s.gears = 6; s.spread = 5.6; s.shiftTime = 0.25;    // long gears: tops out near 200 km/h
         s.block = {{800, 1750, 3300}};
         s.grip = 0.65;                             // front-wheel drive
+    });
+
+    add("Street Triple", "765 cc inline three, growl low down, howl up top", [](EngineSpec& s) {
+        // Fires every 240 degrees: 1.5 pulses per turn, between a twin's thump and a four's scream.
+        s.cyl = layout(even(3), {0}, {0.470, 0.455, 0.475});
+        s.litres = 0.765; s.boreStroke = 1.46; s.compression = 13.2; s.rodRatio = 1.9; s.idle = 1250; s.redline = 12600; s.inertia = 0.021;
+        s.breath = 1.25; s.evo = 120; s.evc = 382; s.ivo = 338; s.ivc = 602; s.friction = 1.3; s.burnVar = 0.04;
+        s.headerDia = 0.038;
+        s.exhaust = {{0.60, 0.050, 12000, 0.98}, {0.32, 0.090, 5500, 0.95}, {0.08, 0.048, 12000, 0.99}};
+        s.steep = 1.2; s.crackle = 0.5; s.runnerLen = 0.17; s.plenum = 1.8; s.ductLen = 0.3;
+        s.inLevel = 0.60; s.mechLevel = 0.20; s.gearWhine = 0.15;
+        s.mass = 265; s.vmax = 250; s.gears = 6; s.spread = 2.7; s.shiftTime = 0.06;
+        s.block = {{1150, 2400, 4400}};
+        s.grip = 1.00; s.squeal = 0.7; s.pedalTime = 0.13;
     });
 
     add("Classic Thumper", "350 cc iron single from India, slow deep dug-dug-dug", [](EngineSpec& s) {
@@ -2067,13 +2067,13 @@ static int runInteractive() {
         std::string o = "\x1b[H"; char line[320];
         auto put = [&](const std::string& x) { o += x + "\x1b[K\r\n"; };
         put("\x1b[1m  FIRING ORDER\x1b[0m\x1b[38;5;245m   simulated live, no samples\x1b[0m");
-        const int rows = (static_cast<int>(specs.size()) + 1) / 2;
+        const int rows = (static_cast<int>(specs.size()) + 2) / 3;
         for (int r = 0; r < rows; ++r) {
-            std::string x = "  ";
-            for (int c = 0; c < 2; ++c) {
+            std::string x = " ";
+            for (int c = 0; c < 3; ++c) {
                 const int i = r + c * rows; if (i >= static_cast<int>(specs.size())) continue;
-                std::snprintf(line, sizeof line, i == current ? "\x1b[48;5;25;97m %2d  %-28s\x1b[0m   " : "\x1b[38;5;250m %2d  %-28s\x1b[0m   ", i + 1, specs[i].name.c_str());
-                x += line;
+                std::snprintf(line, sizeof line, i == current ? "\x1b[48;5;25;97m %2d %-20.20s \x1b[0m" : "\x1b[38;5;250m %2d %-20.20s \x1b[0m", i + 1, specs[i].name.c_str());
+                x += " "; x += line;
             }
             put(x);
         }
